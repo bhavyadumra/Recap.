@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     LOADING STATE
+════════════════════════════════════════════ -->
+<div id="state-loading" class="state hidden">
+  <div class="loading-orb">
+    <div class="orb-ring"></div>
+    <div class="orb-ring orb-ring--2"></div>
+    <div class="orb-core"></div>
+  </div>
+  <p class="loading-text">Generating summary…</p>
+  <p class="loading-sub">This usually takes 10–30 seconds</p>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     EMPTY STATE (no meetings yet)
+════════════════════════════════════════════ -->
+<div id="state-empty" class="state hidden">
+  <div class="empty-icon">
+    <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+      <circle cx="24" cy="24" r="22" stroke="#1e2940" stroke-width="2"/>
+      <path d="M16 24h16M16 18h10M16 30h12" stroke="#00d4aa" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <h2 class="empty-title">No meetings yet</h2>
+  <p class="empty-body">Open a Google Meet or Zoom call and Recap will automatically transcribe and summarize it when you leave.</p>
+  <button id="btn-settings-empty" class="btn-settings-empty">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+    Configure API Keys
+  </button>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     MORNING REMINDER BANNER
+════════════════════════════════════════════ -->
+<div id="morning-banner" class="morning-banner hidden">
+  <div class="morning-banner__icon">📋</div>
+  <div class="morning-banner__content">
+    <span class="morning-banner__title">Pending action items</span>
+    <span id="morning-banner-count" class="morning-banner__count"></span>
+  </div>
+  <button id="morning-banner-close" class="morning-banner__close" aria-label="Dismiss">×</button>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     MAIN CONTENT
+════════════════════════════════════════════ -->
+<div id="state-main" class="state hidden">
+
+  <!-- Header -->
+  <header class="popup-header">
+    <div class="header-left">
+      <div class="logo-mark">R</div>
+      <div class="header-meta">
+        <span class="header-title" id="meeting-title">Q3 Planning Sync</span>
+        <span class="header-sub">
+          <span class="teal-check">✓</span>
+          <span id="meeting-duration">38 min</span>
+          <span class="sep">·</span>
+          <span id="meeting-participants">4 participants</span>
+        </span>
+      </div>
+    </div>
+    <div class="header-right">
+      <button id="btn-history" class="icon-btn" title="Meeting history" aria-label="Meeting history">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </button>
+      <button id="btn-settings" class="icon-btn" title="Settings" aria-label="Settings">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Error banner -->
+  <div id="error-banner" class="error-banner hidden">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    <span id="error-text"></span>
+  </div>
+
+  <!-- Tabs -->
+  <nav class="tab-nav" role="tablist">
+    <button id="tab-summary"     class="tab-btn active" role="tab" aria-selected="true"  aria-controls="panel-summary">Summary</button>
+    <button id="tab-actions"     class="tab-btn"        role="tab" aria-selected="false" aria-controls="panel-actions">Action Items <span id="action-badge" class="tab-badge hidden"></span></button>
+    <button id="tab-transcript"  class="tab-btn"        role="tab" aria-selected="false" aria-controls="panel-transcript">Transcript</button>
+    <button id="tab-history"     class="tab-btn"        role="tab" aria-selected="false" aria-controls="panel-history">History</button>
+  </nav>
+
+  <!-- ── SUMMARY PANEL ── -->
+  <section id="panel-summary" class="tab-panel" role="tabpanel" aria-labelledby="tab-summary">
+    <div class="card overview-card">
+      <p id="overview-text" class="overview-text"></p>
+    </div>
+
+    <div class="section-label">Key Decisions</div>
+    <ul id="decisions-list" class="decisions-list"></ul>
+
+    <div class="section-label">Action Items Preview</div>
+    <ul id="action-preview-list" class="action-preview-list"></ul>
+  </section>
+
+  <!-- ── ACTION ITEMS PANEL ── -->
+  <section id="panel-actions" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-actions">
+    <div class="actions-header">
+      <span id="actions-count" class="actions-count"></span>
+      <button id="mark-all-done" class="btn-text-teal">Mark all done</button>
+    </div>
+    <ul id="full-action-list" class="full-action-list"></ul>
+    <p id="no-actions-msg" class="no-content hidden">No action items found for this meeting.</p>
+  </section>
+
+  <!-- ── TRANSCRIPT PANEL ── -->
+  <section id="panel-transcript" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-transcript">
+    <div class="transcript-toolbar">
+      <input id="transcript-search" class="transcript-search" type="text" placeholder="Search transcript…">
+    </div>
+    <div id="transcript-list" class="transcript-list"></div>
+    <p id="no-transcript-msg" class="no-content hidden">Transcript not available.</p>
+  </section>
+
+  <!-- ── HISTORY PANEL ── -->
+  <section id="panel-history" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-history">
+    <div class="history-toolbar">
+      <input id="history-search" class="history-search" type="text" placeholder="Search past meetings…">
+    </div>
+    <div id="history-list" class="history-list"></div>
+    <p id="no-history-msg" class="no-content hidden">No past meetings found.</p>
+  </section>
+
+  <!-- Share bar -->
+  <footer class="share-bar">
+    <button id="btn-slack" class="share-btn" title="Copy Slack-formatted summary">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 15a2 2 0 01-2 2 2 2 0 01-2-2 2 2 0 012-2h2v2zm1 0a2 2 0 012-2 2 2 0 012 2v5a2 2 0 01-2 2 2 2 0 01-2-2v-5zm2-9a2 2 0 01-2-2 2 2 0 01-2-2 2 2 0 012 2h2V6zm0 1a2 2 0 012 2 2 2 0 01-2 2H4a2 2 0 01-2-2 2 2 0 012-2h5zm9 2a2 2 0 012-2 2 2 0 012 2 2 2 0 01-2 2h-2V9zm-1 0a2 2 0 01-2 2 2 2 0 01-2-2V4a2 2 0 012-2 2 2 0 012 2v5zm-2 9a2 2 0 012 2 2 2 0 012 2 2 2 0 01-2-2h-2v-2zm0-1a2 2 0 01-2-2 2 2 0 012-2h5a2 2 0 012 2 2 2 0 01-2 2h-5z"/></svg>
+      <span>Slack</span>
+    </button>
+    <button id="btn-copy" class="share-btn" title="Copy plain text to clipboard">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+      <span>Copy</span>
+    </button>
+    <button id="btn-email" class="share-btn" title="Open email with pre-filled summary">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      <span>Email team</span>
+    </button>
+  </footer>
+</div>
+
+<script src="popup.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recap — Silent, Privacy-First Meeting Transcripts & AI Summaries</title>
+  <meta name="description" content="Recap silently transcribes Zoom and Google Meet calls and automatically generates key decisions, action items, and structural summaries. 100% local and privacy-first.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Orbs -->
+  <div class="bg-glow-orb" id="orb-1"></div>
+  <div class="bg-glow-orb" id="orb-2"></div>
+  <div class="bg-glow-orb" id="orb-3"></div>
+
+  <!-- Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <div class="logo-icon">R</div>
+        <div class="logo-text">Recap<span>.</span></div>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="https://github.com" target="_blank">Docs</a>
+        <a href="#install" class="btn btn-outline">Add to Chrome</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-tag">
+        <div class="hero-tag-pulse"></div>
+        Local AI Meeting Assistant
+      </div>
+      <h1 class="hero-title">
+        Recap your meetings,<br><span>instantly & privately.</span>
+      </h1>
+      <p class="hero-subtitle">
+        A Chrome extension that silently transcribes Google Meet and Zoom calls, then generates a structured meeting summary the moment you leave. Zero setup. Zero bots.
+      </p>
+      <div class="hero-cta">
+        <a href="#install" class="btn btn-primary btn-lg">Add to Chrome — Free</a>
+        <a href="#demo" class="btn btn-outline btn-lg" id="btn-scroll-demo">Watch Simulator</a>
+      </div>
+      <div class="hero-features-preview">
+        <span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+          No meeting bots
+        </span>
+        <span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+          100% Local data
+        </span>
+        <span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+          Your own API keys
+        </span>
+      </div>
+    </div>
+
+    <!-- Simulator Container -->
+    <div class="simulator-wrapper" id="demo">
+      <div class="simulator-card">
+        <!-- Mock Browser Top Header -->
+        <div class="simulator-header">
+          <div class="mock-window-dots">
+            <span class="mock-dot red"></span>
+            <span class="mock-dot yellow"></span>
+            <span class="mock-dot green"></span>
+          </div>
+          <div class="mock-address-bar">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            <span id="mock-url">meet.google.com/q3-planning-sync</span>
+          </div>
+        </div>
+
+        <div class="simulator-body">
+          <!-- State 1: Call in Progress -->
+          <div class="sim-state active" id="state-call">
+            <div class="call-participants">
+              <div class="participant-card speaking">
+                <div class="participant-avatar" style="background: #6366f1;">S</div>
+                <div class="participant-name">Sarah (Marketing)</div>
+                <div class="speaking-indicator">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg>
+                </div>
+              </div>
+              <div class="participant-card">
+                <div class="participant-avatar" style="background: #f59e0b;">D</div>
+                <div class="participant-name">David (Frontend)</div>
+              </div>
+              <div class="participant-card">
+                <div class="participant-avatar" style="background: #ef4444;">A</div>
+                <div class="participant-name">Alex (Backend)</div>
+              </div>
+              <div class="participant-card">
+                <div class="participant-avatar" style="background: #202638;">You</div>
+                <div class="participant-name">Listening silently...</div>
+              </div>
+            </div>
+            <div class="call-status-bar">
+              <div class="pulse-indicator">
+                <span class="hero-tag-pulse" style="width:8px;height:8px;"></span>
+                Recap transcribing audio...
+              </div>
+              <div class="audio-wave">
+                <span class="audio-bar"></span>
+                <span class="audio-bar"></span>
+                <span class="audio-bar"></span>
+                <span class="audio-bar"></span>
+                <span class="audio-bar"></span>
+              </div>
+              <button class="btn-leave" id="btn-leave-call">Leave Meeting</button>
+            </div>
+          </div>
+
+          <!-- State 2: Closed Screen & Notification -->
+          <div class="sim-state" id="state-notification">
+            <div class="closed-screen-text">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#4a5568" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="9" x2="15" y2="15"></line><line x1="15" y1="9" x2="9" y2="15"></line></svg>
+              <span>Tab closed. Generating summary...</span>
+            </div>
+            <!-- Slide-in Desktop Notification -->
+            <div class="mock-notification" id="desktop-notification">
+              <div class="notification-icon">R</div>
+              <div class="notification-body">
+                <div class="notification-title">Recap Summary Ready</div>
+                <div class="notification-desc">Q3 Planning Sync · 38 min · 3 action items assigned. Click to view.</div>
+                <div class="notification-meta">Just now · Chrome Notification</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- State 3: Chrome Extension Popup Preview -->
+          <div class="sim-state" id="state-extension">
+            <div class="popup-simulator">
+              <!-- Header -->
+              <div class="sim-header">
+                <div class="sim-logo-left">
+                  <div class="logo-icon" style="width:28px;height:28px;font-size:14px;border-radius:6px;">R</div>
+                  <div>
+                    <div style="font-weight: 700; font-size: 13px; color: var(--teal);">Q3 Planning Sync</div>
+                    <div style="font-size: 10px; color: var(--text-sub);">38 mins • Google Meet</div>
+                  </div>
+                </div>
+                <div>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-sub)" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+                </div>
+              </div>
+
+              <!-- Navigation Tabs -->
+              <div class="sim-tabs">
+                <button class="sim-tab-btn active" data-target="panel-summary">Summary</button>
+                <button class="sim-tab-btn" data-target="panel-actions">Action Items</button>
+                <button class="sim-tab-btn" data-target="panel-transcript">Transcript</button>
+              </div>
+
+              <!-- Panel Contents -->
+              <div class="sim-tab-content">
+                <!-- Panel 1: Summary -->
+                <div class="sim-panel active" id="panel-summary">
+                  <div style="font-size:10px; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:6px;">Overview</div>
+                  <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:8px; padding:12px; line-height:1.6; margin-bottom:12px;">
+                    A productive sync reviewing Q3 objectives. The team finalized the transition roadmap to Next.js and decided to deprecate the legacy platform by mid-August. Assigned key action items for marketing assets and frontend component refactoring.
+                  </div>
+
+                  <div style="font-size:10px; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:6px;">Key Decisions</div>
+                  <ul style="list-style:none; padding-left:0; display:flex; flex-direction:column; gap:6px;">
+                    <li style="display:flex; align-items:flex-start; gap:8px;">
+                      <span style="width:6px; height:6px; background:var(--teal); border-radius:50%; margin-top:6px; flex-shrink:0;"></span>
+                      <span>Transition to Next.js v15 for all new frontend modules.</span>
+                    </li>
+                    <li style="display:flex; align-items:flex-start; gap:8px;">
+                      <span style="width:6px; height:6px; background:var(--teal); border-radius:50%; margin-top:6px; flex-shrink:0;"></span>
+                      <span>Deprecate old dashboard API by August 15th.</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Panel 2: Action Items -->
+                <div class="sim-panel" id="panel-actions">
+                  <div style="display:flex; flex-direction:column; gap:8px;">
+                    <div style="display:flex; align-items:center; gap:10px; background:var(--bg-card); border:1px solid var(--border); border-radius:8px; padding:10px;">
+                      <span style="width:16px; height:16px; border:2px solid var(--text-muted); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:10px; color:transparent;">✔</span>
+                      <div style="flex:1;">
+                        <div style="font-size:12px; font-weight:600;">Finalize landing page design assets</div>
+                        <div style="font-size:10px; color:var(--text-sub);">Sarah (Marketing)</div>
+                      </div>
+                      <span style="font-size:10px; padding:2px 6px; border-radius:10px; border:1px solid var(--teal); color:var(--teal);">Today</span>
+                    </div>
+
+                    <div style="display:flex; align-items:center; gap:10px; background:var(--bg-card); border:1px solid var(--border); border-radius:8px; padding:10px;">
+                      <span style="width:16px; height:16px; border:2px solid var(--text-muted); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:10px; color:transparent;">✔</span>
+                      <div style="flex:1;">
+                        <div style="font-size:12px; font-weight:600;">Refactor dashboard layouts & routing</div>
+                        <div style="font-size:10px; color:var(--text-sub);">David (Frontend)</div>
+                      </div>
+                      <span style="font-size:10px; padding:2px 6px; border-radius:10px; border:1px solid var(--text-muted); color:var(--text-muted);">3 days</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Panel 3: Transcript -->
+                <div class="sim-panel" id="panel-transcript">
+                  <div style="display:flex; flex-direction:column; gap:10px;">
+                    <div style="display:flex; gap:8px;">
+                      <span style="font-size:10px; color:var(--teal); font-weight:600; margin-top:2px;">00:02</span>
+                      <div>
+                        <span style="font-size:11px; font-weight:700; color:var(--text-sub);">Sarah:</span>
+                        <p style="font-size:12px; margin-top:1px;">Hey everyone, let's kick off the Q3 planning sync.</p>
+                      </div>
+                    </div>
+                    <div style="display:flex; gap:8px;">
+                      <span style="font-size:10px; color:var(--teal); font-weight:600; margin-top:2px;">00:45</span>
+                      <div>
+                        <span style="font-size:11px; font-weight:700; color:var(--text-sub);">David:</span>
+                        <p style="font-size:12px; margin-top:1px;">I think the Next.js migration is our biggest priority.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Restart Bar -->
+              <div class="sim-restart-bar">
+                <span style="font-size:11px; color:var(--text-sub);">Live simulation finished.</span>
+                <button class="btn btn-outline" id="btn-restart-sim" style="padding:6px 12px; font-size:11px; border-radius:6px;">Restart Demo</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features" id="features">
+    <div class="section-header">
+      <h2 class="section-title">Zero setup. Zero behavior change.</h2>
+      <p class="section-subtitle">Everything you need to capture and retain institutional meeting memory, without any of the friction.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg>
+        </div>
+        <h3 class="feature-title">Silent Tab Audio Capture</h3>
+        <p class="feature-desc">No external bots. No calendar integrations. Simply join a Google Meet or Zoom tab, and Recap starts recording audio natively.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+        </div>
+        <h3 class="feature-title">Structured Summary Tabs</h3>
+        <p class="feature-desc">Summaries are generated and partitioned into Overview, Key Decisions, and Action Items. Access everything directly in your toolbar.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        </div>
+        <h3 class="feature-title">100% Privacy-First</h3>
+        <p class="feature-desc">Your transcripts are never stored on external databases or sent to our servers. Processing is done directly via your personal API keys.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="section-header">
+      <h2 class="section-title">How it works</h2>
+      <p class="section-subtitle">Get started in under 60 seconds with simple setup instructions.</p>
+    </div>
+    <div class="steps-container">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <h4 class="step-title">Install Extension</h4>
+        <p class="step-desc">Add Recap to Chrome and paste your OpenAI or Anthropic API key in options.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <h4 class="step-title">Join a Call</h4>
+        <p class="step-desc">Open Google Meet or Zoom. A teal indicator indicates transcription is active.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <h4 class="step-title">Get Summary</h4>
+        <p class="step-desc">Close the tab and click the notification to view structured decisions and actions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Card Section -->
+  <section class="cta-section" id="install">
+    <div class="cta-card">
+      <h2 class="cta-title">Start Recapping Your Meetings Today</h2>
+      <p class="cta-desc">Download the Chrome Extension and take complete control over your meeting transcripts with total privacy.</p>
+      <a href="#" class="btn btn-primary btn-lg">Add to Chrome — It's Free</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="logo">
+        <div class="logo-icon" style="width:28px;height:28px;font-size:14px;border-radius:6px;">R</div>
+        <div class="logo-text" style="font-size:18px;">Recap<span>.</span></div>
+      </div>
+      <p class="footer-text">© 2026 Recap. Local & privacy-focused. No cookies, no trackers.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+{
+  "manifest_version": 3,
+  "name": "Recap – AI Meeting Summaries",
+  "version": "1.0.0",
+  "description": "Silently transcribes Google Meet and Zoom calls, then generates a structured meeting summary the moment you leave.",
+  "author": "Recap",
+
+  "icons": {
+    "16":  "icons/icon16.png",
+    "48":  "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16":  "icons/icon16.png",
+      "48":  "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "Recap – Meeting Summaries"
+  },
+
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+
+  "content_scripts": [
+    {
+      "matches": [
+        "https://meet.google.com/*",
+        "https://zoom.us/wc/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "permissions": [
+    "tabCapture",
+    "storage",
+    "notifications",
+    "alarms",
+    "scripting",
+    "tabs",
+    "offscreen"
+  ],
+
+  "host_permissions": [
+    "https://meet.google.com/*",
+    "https://zoom.us/*",
+    "https://api.openai.com/*",
+    "https://api.anthropic.com/*"
+  ],
+
+  "options_page": "options.html",
+
+  "web_accessible_resources": [
+    {
+      "resources": ["offscreen.html"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

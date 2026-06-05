@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recap — Settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+
+<div class="page">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">R</div>
+      <div class="sidebar-brand">
+        <span class="brand-name">Recap</span>
+        <span class="brand-sub">Settings</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#section-keys"     class="nav-item active" data-section="keys">API Keys</a>
+      <a href="#section-behavior" class="nav-item"        data-section="behavior">Behavior</a>
+      <a href="#section-privacy"  class="nav-item"        data-section="privacy">Privacy</a>
+      <a href="#section-about"    class="nav-item"        data-section="about">About</a>
+    </nav>
+  </aside>
+
+  <!-- Main content -->
+  <main class="content">
+
+    <!-- API Keys -->
+    <section id="section-keys" class="settings-section">
+      <h1 class="section-title">API Keys</h1>
+      <p class="section-desc">Your keys are stored locally on your device only. They are never sent to any Recap server.</p>
+
+      <div class="field-group">
+        <div class="field-label-row">
+          <label class="field-label" for="openai-key">OpenAI API Key</label>
+          <a class="field-link" href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">Get a key ↗</a>
+        </div>
+        <div class="input-wrap">
+          <input
+            id="openai-key"
+            type="password"
+            class="field-input"
+            placeholder="sk-proj-…"
+            autocomplete="off"
+            spellcheck="false"
+          >
+          <button class="toggle-visibility" data-target="openai-key" aria-label="Toggle visibility">
+            <svg class="eye-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <div id="openai-status" class="field-status"></div>
+        <p class="field-hint">Used for Whisper audio transcription. Charged per minute of audio.</p>
+      </div>
+
+      <div class="field-group">
+        <div class="field-label-row">
+          <label class="field-label" for="claude-key">Anthropic API Key</label>
+          <a class="field-link" href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">Get a key ↗</a>
+        </div>
+        <div class="input-wrap">
+          <input
+            id="claude-key"
+            type="password"
+            class="field-input"
+            placeholder="sk-ant-…"
+            autocomplete="off"
+            spellcheck="false"
+          >
+          <button class="toggle-visibility" data-target="claude-key" aria-label="Toggle visibility">
+            <svg class="eye-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <div id="claude-status" class="field-status"></div>
+        <p class="field-hint">Used for Claude claude-sonnet-4-20250514 summarization. Charged per token.</p>
+      </div>
+
+      <button id="save-keys" class="btn-primary">Save API Keys</button>
+      <div id="save-feedback" class="save-feedback hidden">✓ Keys saved successfully</div>
+    </section>
+
+    <!-- Behavior -->
+    <section id="section-behavior" class="settings-section hidden">
+      <h1 class="section-title">Behavior</h1>
+      <p class="section-desc">Control when and how Recap activates.</p>
+
+      <div class="toggle-group">
+        <div class="toggle-item">
+          <div class="toggle-info">
+            <span class="toggle-label">Auto-detect meetings</span>
+            <span class="toggle-desc">Automatically start recording when you open Google Meet or Zoom</span>
+          </div>
+          <label class="toggle-switch" aria-label="Auto-detect meetings">
+            <input type="checkbox" id="toggle-auto-detect" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="toggle-item">
+          <div class="toggle-info">
+            <span class="toggle-label">Show notification after meeting</span>
+            <span class="toggle-desc">Display a browser notification when your summary is ready</span>
+          </div>
+          <label class="toggle-switch" aria-label="Show notification after meeting">
+            <input type="checkbox" id="toggle-show-notification" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="toggle-item">
+          <div class="toggle-info">
+            <span class="toggle-label">Morning action item reminders</span>
+            <span class="toggle-desc">Show unchecked action items from past meetings at 9 AM daily</span>
+          </div>
+          <label class="toggle-switch" aria-label="Morning action item reminders">
+            <input type="checkbox" id="toggle-morning-reminder" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <button id="save-behavior" class="btn-primary">Save Settings</button>
+      <div id="behavior-feedback" class="save-feedback hidden">✓ Settings saved</div>
+    </section>
+
+    <!-- Privacy -->
+    <section id="section-privacy" class="settings-section hidden">
+      <h1 class="section-title">Privacy & Data</h1>
+
+      <div class="privacy-cards">
+        <div class="privacy-card">
+          <div class="privacy-card__icon">🔒</div>
+          <div>
+            <div class="privacy-card__title">100% Local Processing</div>
+            <div class="privacy-card__body">All meeting audio, transcripts, and summaries are stored exclusively on your device. Recap has no servers.</div>
+          </div>
+        </div>
+        <div class="privacy-card">
+          <div class="privacy-card__icon">🔑</div>
+          <div>
+            <div class="privacy-card__title">Your API Keys, Your Control</div>
+            <div class="privacy-card__body">Audio is sent directly from your browser to OpenAI/Anthropic using your own API keys. Recap never sees this data.</div>
+          </div>
+        </div>
+        <div class="privacy-card">
+          <div class="privacy-card__icon">📵</div>
+          <div>
+            <div class="privacy-card__title">Zero Telemetry</div>
+            <div class="privacy-card__body">No analytics, no crash reporting, no usage tracking. The extension is completely silent about your activity.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="danger-zone">
+        <h3 class="danger-zone__title">Danger Zone</h3>
+        <p class="danger-zone__desc">This will permanently delete all meeting history, transcripts, and saved summaries from your device.</p>
+        <button id="clear-data" class="btn-danger">Clear All Meeting Data</button>
+        <div id="clear-feedback" class="save-feedback save-feedback--danger hidden">All data cleared.</div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="section-about" class="settings-section hidden">
+      <h1 class="section-title">About Recap</h1>
+
+      <div class="about-card">
+        <div class="about-logo">R</div>
+        <div class="about-meta">
+          <div class="about-name">Recap</div>
+          <div class="about-version">Version 1.0.0</div>
+        </div>
+      </div>
+
+      <p class="about-body">
+        Recap is a privacy-first meeting intelligence tool. It silently transcribes Google Meet and Zoom calls using OpenAI Whisper, then generates structured summaries with named action items using Claude.
+      </p>
+      <p class="about-body">
+        No backend. No accounts. No data leaves your machine except to the AI APIs you've configured with your own keys.
+      </p>
+
+      <div class="about-links">
+        <div class="about-link-item">
+          <span class="about-link-label">Transcription model</span>
+          <span class="about-link-value">OpenAI Whisper v2</span>
+        </div>
+        <div class="about-link-item">
+          <span class="about-link-label">Summarization model</span>
+          <span class="about-link-value">Claude claude-sonnet-4-20250514</span>
+        </div>
+        <div class="about-link-item">
+          <span class="about-link-label">Manifest version</span>
+          <span class="about-link-value">MV3</span>
+        </div>
+        <div class="about-link-item">
+          <span class="about-link-label">Storage</span>
+          <span class="about-link-value">chrome.storage.local (device only)</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="options.js" type="module"></script>
+</body>
+</html>
